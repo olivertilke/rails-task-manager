@@ -1,0 +1,23 @@
+<h1>Let's edit your Task, Olli 🚀</h1>
+
+<%= form_with model: @task do |f| %>
+  <div>
+    <%= f.label :title %>
+    <%= f.text_field :title %>
+  </div>
+
+  <div>
+    <%= f.label :details %>
+    <%= f.text_area :details %>
+  </div>
+
+  <div>
+    <%= f.label :completed %>
+    <%= f.check_box :completed %>
+  </div>
+
+  <%= f.submit %>
+<% end %>
+
+<hr>
+<%= link_to "Back to list", tasks_path %>
