@@ -32,6 +32,13 @@ class TasksController < ApplicationController
     redirect_to tasks_path
   end
 
+  def destroy
+    @task = Task.find(params[:id])
+    @task.destroy
+    # back to the roots xD (list)...
+    redirect_to tasks_path, status: :see_other
+  end
+
   private
 
   # security / bouncer
