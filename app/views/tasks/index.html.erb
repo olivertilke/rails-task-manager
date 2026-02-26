@@ -1,9 +1,19 @@
-<h1>Olli's Tasks</h1>
+<div class="container mt-5">
+  <h1 class="mb-4">Olli's Tasks</h1>
 
-<ul>
-  <% @tasks.each do |task| %>
-  <li><%= link_to task.title, task_path(task) %></li>
-  <% end %>
-</ul>
+  <ul class="list-group mb-4">
+    <% @tasks.each do |task| %>
+      <li class="list-group-item d-flex align-items-center">
+        <% if task.completed %>
+          <i class="fa-solid fa-check-square text-success me-3"></i>
+        <% else %>
+          <i class="fa-regular fa-square text-secondary me-3"></i>
+        <% end %>
 
-<%= link_to "Add a new task", new_task_path %>
+        <%= link_to task.title, task_path(task), class: "text-decoration-none text-dark flex-grow-1" %>
+      </li>
+    <% end %>
+  </ul>
+
+  <%= link_to "Add a new task, bro", new_task_path, class: "btn btn-primary" %>
+</div>
